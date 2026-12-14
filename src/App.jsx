@@ -227,7 +227,7 @@ function App() {
 
   return (
     <div className="container">
-      <Header> </Header>
+      <Header />
 
       {/* SEÇÃO DE CATEGORIAS */}
       <section className="card">
@@ -344,12 +344,34 @@ function App() {
             {organizacoes.map((org) => (
               <li key={org.id} className="item-row">
                 <div className="item-info">
-                  <strong>{org.nome}</strong>
-                  {org.cnpj ? ` — CNPJ: ${org.cnpj}` : ''}
-                  {org.telefone ? ` | Tel: ${org.telefone}` : ''}
-                  {org.email ? ` | E-mail: ${org.email}` : ''}
-                  {org.endereco ? ` | Endereço: ${org.endereco}` : ''}
+                  <div className="item-header-line">
+                    <strong>{org.nome}</strong>
+                  </div>
+
+                  <div className="service-details-grid">
+                    {org.cnpj && (
+                      <div className="detail-box">
+                        <span>CNPJ:</span> {org.cnpj}
+                      </div>
+                    )}
+                    {org.telefone && (
+                      <div className="detail-box">
+                        <span>Telefone:</span> {org.telefone}
+                      </div>
+                    )}
+                    {org.email && (
+                      <div className="detail-box">
+                        <span>E-mail:</span> {org.email}
+                      </div>
+                    )}
+                    {org.endereco && (
+                      <div className="detail-box">
+                        <span>Endereço:</span> {org.endereco}
+                      </div>
+                    )}
+                  </div>
                 </div>
+
                 <div className="item-actions">
                   <button
                     type="button"
@@ -449,13 +471,36 @@ function App() {
             {servicos.map((serv) => (
               <li key={serv.id} className="item-row">
                 <div className="item-info">
-                  <strong>{serv.titulo}</strong>
-                  {serv.categoria && <span className="badge">{serv.categoria.nome}</span>}
-                  {serv.organizacao ? ` — Org: ${serv.organizacao.nome}` : ''}
-                  {serv.horarioAtendimento ? ` | Horário: ${serv.horarioAtendimento}` : ''}
-                  {serv.requisitos ? ` | Requisitos: ${serv.requisitos}` : ''}
-                  {serv.descricao ? ` — ${serv.descricao}` : ''}
+                  <div className="item-header-line">
+                    <strong>{serv.titulo}</strong>
+                    {serv.categoria && (
+                      <span className="badge">{serv.categoria.nome}</span>
+                    )}
+                  </div>
+
+                  {serv.descricao && (
+                    <p className="service-description">{serv.descricao}</p>
+                  )}
+
+                  <div className="service-details-grid">
+                    {serv.organizacao && (
+                      <div className="detail-box">
+                        <span>Organização:</span> {serv.organizacao.nome}
+                      </div>
+                    )}
+                    {serv.horarioAtendimento && (
+                      <div className="detail-box">
+                        <span>Horário:</span> {serv.horarioAtendimento}
+                      </div>
+                    )}
+                    {serv.requisitos && (
+                      <div className="detail-box">
+                        <span>Requisitos:</span> {serv.requisitos}
+                      </div>
+                    )}
+                  </div>
                 </div>
+
                 <div className="item-actions">
                   <button
                     type="button"
@@ -477,7 +522,8 @@ function App() {
           </ul>
         )}
       </section>
-      <Footer/>
+
+      <Footer />
     </div>
   );
 }
